@@ -1,54 +1,55 @@
 ---
-title: "Week 1 Worklog"
-date: 2026-10-50
+title: "Worklog Week 1"
+date: 2026-10-05
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
+
 ### Week 1 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-* Create an AWS account, claim the $200 credit and complete the first hands-on tasks.
+* Understand how the current AWS Free Tier works: the credit-based model (up to $200), the choice between Free plan and Paid plan, and the two sign-up options (new and advanced).
+* Create an AWS account, claim the $100 sign-up credit, and secure the account (MFA/passkey, admin user, AWS Budgets).
+* Complete the 5 "Explore AWS" activities to earn up to $100 in additional credits: EC2, Bedrock, Budgets, Lambda, RDS.
+* Learn which services can quickly drain credits on the Free plan, read the FAQ, and review the AWS learning roadmap with the Free Tier.
+
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 2026-10-08 | 2026-10-08      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + Security, Identity, and Compliance <br>&emsp; + Data Analytics <br>&emsp; + Cloud Service Models <br>&emsp; + Reference Architecture <br>                                            | 08/10/2026 | 08/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS account and receive the first $100 credit <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> <br> <https://000001.awsfcaj.com/3-chi%E1%BA%BFn-l%C6%B0%E1%BB%A3c-nh%E1%BA%ADn-%C4%91%E1%BB%A7-200-credit/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/10/2026 | 08/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/10/2026 | 08/10/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 7   | - Complete the 5 credit tasks in "Explore AWS": EC2, Bedrock, Budgets, Lambda, RDS <br> - Clean up resources after each task | 08/10/2026 | 08/10/2026 | <https://000001.awsfcaj.com/4-h%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-chi-ti%E1%BA%BFt-5-nhi%E1%BB%87m-v%E1%BB%A5-ki%E1%BA%BFm-ti%E1%BB%81n/> |
+
+| Day | Task | Start Date | End Date | Reference Material |
+| --- | ---- | ---------- | -------- | ------------------ |
+| Mon | - Learn about the AWS Free Tier: what's new in 2025–2026 <br>&emsp; + Credit-based model replacing the old 12-month Free Tier <br>&emsp; + Applies only to accounts created on or after 15/07/2025 <br>&emsp; + Up to $200 in credits: $100 at sign-up plus up to $100 from 5 activities ($20 each) <br>&emsp; + 30+ Always Free services <br>&emsp; + Two sign-up options: "Sign up for AWS (new)" and "Sign up for AWS (advanced)" | 05/10/2026 | 05/10/2026 | <https://000001.awsfcaj.com/> |
+| Tue | - Detailed comparison of Free plan vs Paid plan <br>&emsp; + Free plan: no charges, up to 6 months, limited to a subset of services <br>&emsp; + Paid plan: full access to all services, standard pricing after credits are used <br> - Decide which plan fits learning purposes | 06/10/2026 | 06/10/2026 | <https://000001.awsfcaj.com/> |
+| Wed | - Create an AWS account to claim the first $100 credit <br> - **Hands-on (Account Creation & Free Tier lab):** <br>&emsp; + Sign up for an account <br>&emsp; + Enable MFA/passkey <br>&emsp; + Create an admin user <br>&emsp; + Set up AWS Budgets | 07/10/2026 | 07/10/2026 | <https://000001.awsfcaj.com/> |
+| Thu | - **Hands-on "Explore AWS" activities (1/2):** <br>&emsp; + Task 1: Launch an EC2 instance (instance `Test Instance`, key pair `first-kp`, `.pem`), then terminate it <br>&emsp; + Task 2: Amazon Bedrock Playground (Claude 3 Haiku model, submit use case details, write and run a test prompt) <br>&emsp; + If Bedrock returns an error: raise an AWS Support case (Account Activation / Bedrock Allowlisting) | 08/10/2026 | 08/10/2026 | <https://000001.awsfcaj.com/> |
+| Fri | - **Hands-on "Explore AWS" activities (2/2):** <br>&emsp; + Task 3: Set up a cost budget with AWS Budgets <br>&emsp; + Task 4: Create a web app with AWS Lambda ("Getting started with Lambda HTTP" blueprint), then delete the function <br>&emsp; + Task 5: Create an Amazon RDS database (Easy create, Aurora PostgreSQL Compatible), then delete the instance and cluster <br> - Check credits in the Billing Console | 09/10/2026 | 09/10/2026 | <https://000001.awsfcaj.com/> |
+| Sat | - Learn how to activate advanced features <br> - Review the list of services to avoid on the Free plan so credits are not drained <br> - Read the FAQ answering common questions <br> - Read the 6-month AWS learning roadmap with the Free Tier and plan upcoming study | 10/10/2026 | 10/10/2026 | <https://000001.awsfcaj.com/> |
+
 ### Week 1 Achievements:
 
-- Understood what AWS is and mastered the basic service groups:
+- Understood the current AWS Free Tier model:
 
-  - Compute
-  - Storage
-  - Networking
-  - Database
-  - Security, Identity, and Compliance
-  - Data Analytics
+  - Credit-based model replacing the old 12-month Free Tier, applicable to accounts created on or after 15/07/2025
+  - Up to $200 in credits ($100 at sign-up and up to $100 from 5 activities)
+  - 30+ Always Free services
 
-- Successfully created and configured an AWS account and received the first $100 credit.
+- Distinguished between the Free plan and the Paid plan, and learned how to choose the right plan for learning purposes.
 
-- Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+- Learned about the two AWS sign-up options: the new sign-up (login with Google, GitHub, Apple, or Amazon, resources organized in projects, spend limits) and the advanced sign-up (root user, full control).
 
-- Installed and configured AWS CLI on the computer, including:
+- Successfully created an AWS account and received the $100 sign-up credit, along with basic security setup:
 
-  - Access Key
-  - Secret Key
-  - Default Region
-  - Default Output Format
+  - MFA/passkey
+  - Admin user
+  - AWS Budgets to monitor costs
 
-- Used AWS CLI to perform basic operations such as:
+- Completed the 5 "Explore AWS" activities and cleaned up resources after each one:
 
-  - Check account & configuration information
-  - Retrieve the list of regions
-  - View EC2 service
-  - Create and manage key pairs
-  - Check information about running services
-  - Output format
+  - EC2: launched an instance with a key pair, then terminated it
+  - Bedrock: used the Claude 3 Haiku model in the Playground
+  - Budgets: created a cost budget with email notifications
+  - Lambda: created a web app from the HTTP blueprint, then deleted the function
+  - RDS: created an Aurora PostgreSQL Compatible database, then deleted the instance and cluster
 
-- Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-- Knew how to check credits in the Billing Console and how to create an AWS Support case when a service reports an error.
+- Learned how to check credits in the Billing Console and how to raise an AWS Support case when the Bedrock task returns an authorization error.
+
+- Learned which services to avoid on the Free plan, reviewed the FAQ, and gained a learning roadmap with the Free Tier for the coming weeks.

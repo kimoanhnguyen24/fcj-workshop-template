@@ -1,6 +1,6 @@
 ---
 title: "Báo cáo thực tập"
-date: 2027-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 ---
@@ -23,9 +23,10 @@ chapter: false
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 
+<!-- đến ngày 01/01/2027 -->
 
-![Ảnh đại diện của bạn](../static/images/avatar.jpg)
+![Ảnh đại diện của bạn](/images/avatar.jpg)
 
 
 ### Nội dung báo cáo

@@ -1,3 +1,11 @@
+---
+title: "Blog 1"
+date: 2026-11-09
+weight: 3
+chapter: true
+pre: " <b> 3. </b> "
+---
+
 # Tối Ưu Hóa Pipeline Phân Tích Phản Hồi Đa Ngôn Ngữ Với Amazon Translate
 
 Khi doanh nghiệp bán hàng cho nhiều thị trường, phản hồi của khách đến bằng nhiều ngôn ngữ: review tiếng Việt, tiếng Anh,... Nếu muốn phân tích cảm xúc hay gom chủ đề cho toàn bộ review, chúng ta cần đưa chúng về một ngôn ngữ chung. Dịch thủ công thì chậm và tốn nhân lực, còn tự xây hệ thống dịch thì rất phức tạp.
@@ -48,7 +56,7 @@ Luồng xử lý:
 
 **Review → Amazon S3 → AWS Lambda → Amazon Translate → Amazon Comprehend → Amazon S3 → Amazon Athena → Amazon QuickSight**
 
-![Kiến trúc tổng quan giải pháp phân tích review](../static/images/Solution_Architecture_Overview.jpg)
+![Solution architecture overview for review analysis](/images/3-BlogPosted/Solution_Architecture_Overview.jpg)
 
 Nhờ đó, chúng ta có thể phân tích cảm xúc và chủ đề của review từ nhiều ngôn ngữ trên một dashboard duy nhất, mà không cần xây dựng hệ thống dịch riêng.
 

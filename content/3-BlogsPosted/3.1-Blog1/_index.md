@@ -1,3 +1,11 @@
+---
+title: "Blog 1"
+date: 2024-11-09
+weight: 1
+chapter: false
+pre: " <b> 3.1. </b> "
+---
+
 # Optimizing a Multilingual Feedback Analysis Pipeline with Amazon Translate
 
 When a business sells to multiple markets, customer feedback arrives in many languages: Vietnamese reviews, English reviews, and more. To run sentiment analysis or topic clustering across all reviews, we need to bring them into a common language. Manual translation is slow and labor-intensive, while building your own translation system is very complex.
@@ -48,7 +56,7 @@ Processing flow:
 
 **Review → Amazon S3 → AWS Lambda → Amazon Translate → Amazon Comprehend → Amazon S3 → Amazon Athena → Amazon QuickSight**
 
-![Solution architecture overview for review analysis](../static/images/Solution_Architecture_Overview.jpg)
+![Solution architecture overview for review analysis](/images/3-BlogPosted/Solution_Architecture_Overview.jpg)
 
 As a result, we can analyze the sentiment and topics of reviews from multiple languages on a single dashboard, without building a separate translation system.
 

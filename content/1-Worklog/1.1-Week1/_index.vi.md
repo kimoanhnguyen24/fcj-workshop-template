@@ -8,51 +8,48 @@ pre: " <b> 1.1. </b> "
 
 ### Mục tiêu tuần 1:
 
-* Kết nối và làm quen với các thành viên của First Cloud AI Journey.
-* Hiểu các dịch vụ cơ bản của AWS, cách sử dụng Console và CLI.
-* Tạo tài khoản AWS, nhận $200 credit và hoàn thành các bài thực hành đầu tiên.
+* Hiểu cơ chế AWS Free Tier hiện hành: mô hình credit (tối đa $200), hai lựa chọn Free plan và Paid plan, hai hình thức đăng ký (mới và nâng cao).
+* Tạo tài khoản AWS, nhận $100 credit khi đăng ký và bảo mật tài khoản (MFA/passkey, admin user, AWS Budgets).
+* Hoàn thành 5 nhiệm vụ "Explore AWS" để nhận thêm tối đa $100 credit: EC2, Bedrock, Budgets, Lambda, RDS.
+* Nắm các dịch vụ dễ làm hao credit cần tránh trên Free plan, đọc FAQ và roadmap học AWS với Free Tier.
 
 ### Các công việc cần triển khai trong tuần này:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | --- | --------- | ------------ | --------------- | ------------------ |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và ghi chú các quy định, nội quy của đơn vị thực tập | 08/10/2026 | 08/10/2026 | |
-| 3   | - Tìm hiểu về AWS và các nhóm dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + Security, Identity, and Compliance <br>&emsp; + Data Analytics <br>&emsp; + Cloud Service Models <br>&emsp; + Reference Architecture | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo tài khoản AWS và nhận $100 credit đầu tiên <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Cài đặt & cấu hình AWS CLI <br>&emsp; + Cách sử dụng AWS CLI | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> <br> <https://000001.awsfcaj.com/3-chi%E1%BA%BFn-l%C6%B0%E1%BB%A3c-nh%E1%BA%ADn-%C4%91%E1%BB%A7-200-credit/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách kết nối SSH vào EC2 <br> - Tìm hiểu về Elastic IP | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo (launch) một EC2 instance <br>&emsp; + Kết nối qua SSH <br>&emsp; + Gắn (attach) một EBS volume | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| 7   | - Hoàn thành 5 nhiệm vụ nhận credit trong "Explore AWS": EC2, Bedrock, Budgets, Lambda, RDS <br> - Dọn dẹp tài nguyên sau mỗi nhiệm vụ | 08/10/2026 | 08/10/2026 | <https://000001.awsfcaj.com/4-h%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-chi-ti%E1%BA%BFt-5-nhi%E1%BB%87m-v%E1%BB%A5-ki%E1%BA%BFm-ti%E1%BB%81n/> |
+| 2   | - Tìm hiểu AWS Free Tier: những thay đổi 2025–2026 <br>&emsp; + Mô hình credit thay cho Free Tier 12 tháng cũ <br>&emsp; + Chỉ áp dụng cho tài khoản tạo từ 15/07/2025 trở đi <br>&emsp; + Tối đa $200 credit: $100 khi đăng ký và tối đa $100 từ 5 hoạt động (mỗi hoạt động $20) <br>&emsp; + Hơn 30 dịch vụ Always Free <br>&emsp; + Hai cách đăng ký: "Sign up for AWS (new)" và "Sign up for AWS (advanced)" | 05/10/2026 | 05/10/2026 | <https://000001.awsfcaj.com/> |
+| 3   | - So sánh chi tiết Free plan và Paid plan <br>&emsp; + Free plan: không phát sinh phí, dùng tối đa 6 tháng, giới hạn một số dịch vụ <br>&emsp; + Paid plan: truy cập đầy đủ dịch vụ, tính phí theo giá chuẩn sau khi hết credit <br> - Xác định plan phù hợp để học tập | 06/10/2026 | 06/10/2026 | <https://000001.awsfcaj.com/> |
+| 4   | - Tạo tài khoản AWS để nhận $100 credit đầu tiên <br> - **Thực hành (Lab Account Creation & Free Tier):** <br>&emsp; + Đăng ký tài khoản <br>&emsp; + Bật MFA/passkey <br>&emsp; + Tạo admin user <br>&emsp; + Thiết lập AWS Budgets | 07/10/2026 | 07/10/2026 | <https://000001.awsfcaj.com/> |
+| 5   | - **Thực hành nhiệm vụ "Explore AWS" (1/2):** <br>&emsp; + Task 1: Launch EC2 instance (instance `Test Instance`, key pair `first-kp`, `.pem`), sau đó terminate instance <br>&emsp; + Task 2: Amazon Bedrock Playground (model Claude 3 Haiku, gửi use case, viết prompt và chạy thử) <br>&emsp; + Nếu Bedrock báo lỗi: tạo AWS Support case (Account Activation / Bedrock Allowlisting) | 08/10/2026 | 08/10/2026 | <https://000001.awsfcaj.com/> |
+| 6   | - **Thực hành nhiệm vụ "Explore AWS" (2/2):** <br>&emsp; + Task 3: Thiết lập cost budget với AWS Budgets <br>&emsp; + Task 4: Tạo web app bằng AWS Lambda (blueprint "Getting started with Lambda HTTP"), sau đó xóa function <br>&emsp; + Task 5: Tạo database Amazon RDS (Easy create, Aurora PostgreSQL Compatible), sau đó xóa instance và cluster <br> - Kiểm tra credit trong Billing Console | 09/10/2026 | 09/10/2026 | <https://000001.awsfcaj.com/> |
+| 7   | - Tìm hiểu cách kích hoạt các tính năng nâng cao <br> - Đọc danh sách dịch vụ cần tránh trên Free plan để không hao credit <br> - Đọc FAQ giải đáp thắc mắc <br> - Đọc roadmap học AWS 6 tháng với Free Tier và lập kế hoạch học tiếp | 10/10/2026 | 10/10/2026 | <https://000001.awsfcaj.com/> |
 
 ### Kết quả đạt được trong tuần 1:
 
-- Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản:
+- Hiểu mô hình AWS Free Tier hiện hành:
 
-  - Compute
-  - Storage
-  - Networking
-  - Database
-  - Security, Identity, and Compliance
-  - Data Analytics
+  - Mô hình credit thay cho Free Tier 12 tháng cũ, áp dụng cho tài khoản tạo từ 15/07/2025
+  - Tối đa $200 credit ($100 khi đăng ký và tối đa $100 từ 5 hoạt động)
+  - Hơn 30 dịch vụ Always Free
 
-- Tạo và cấu hình thành công tài khoản AWS, đồng thời nhận được $100 credit đầu tiên.
+- Phân biệt được Free plan và Paid plan, biết cách chọn plan phù hợp với mục đích học tập.
 
-- Làm quen với AWS Management Console và biết cách tìm kiếm, truy cập, sử dụng các dịch vụ qua giao diện web.
+- Nắm được hai hình thức đăng ký AWS: đăng ký mới (đăng nhập Google, GitHub, Apple hoặc Amazon, tổ chức tài nguyên theo project, có giới hạn chi tiêu) và đăng ký nâng cao (root user, toàn quyền kiểm soát).
 
-- Cài đặt và cấu hình AWS CLI trên máy tính, bao gồm:
+- Tạo thành công tài khoản AWS và nhận $100 credit đăng ký, đồng thời thiết lập bảo mật cơ bản:
 
-  - Access Key
-  - Secret Key
-  - Default Region
-  - Default Output Format
+  - MFA/passkey
+  - Admin user
+  - AWS Budgets để theo dõi chi phí
 
-- Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+- Hoàn thành 5 nhiệm vụ "Explore AWS" và dọn dẹp tài nguyên sau mỗi nhiệm vụ:
 
-  - Kiểm tra thông tin tài khoản & cấu hình
-  - Lấy danh sách các region
-  - Xem dịch vụ EC2
-  - Tạo và quản lý key pair
-  - Kiểm tra thông tin các dịch vụ đang chạy
+  - EC2: tạo instance với key pair, sau đó terminate
+  - Bedrock: dùng model Claude 3 Haiku trong Playground
+  - Budgets: tạo cost budget và nhận thông báo qua email
+  - Lambda: tạo web app từ blueprint HTTP, sau đó xóa function
+  - RDS: tạo database Aurora PostgreSQL Compatible, sau đó xóa instance và cluster
 
-- Có khả năng kết hợp giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
+- Biết cách kiểm tra credit trong Billing Console và cách tạo AWS Support case khi nhiệm vụ Bedrock báo lỗi chưa được cấp quyền truy cập model.
 
-- Biết cách kiểm tra credit trong Billing Console và cách tạo AWS Support case khi dịch vụ báo lỗi.
+- Nắm được các dịch vụ cần tránh trên Free plan, tham khảo FAQ và có roadmap học AWS với Free Tier cho các tuần tiếp theo.

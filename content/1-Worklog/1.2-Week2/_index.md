@@ -1,5 +1,5 @@
 ---
-title: "Week 2 Worklog"
+title: "Worklog Week 2"
 date: 2026-10-12
 weight: 1
 chapter: false
@@ -9,84 +9,66 @@ pre: " <b> 1.2. </b> "
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with the members of First Cloud AI Journey.
-* Understand basic AWS services and how to use the Console & CLI.
-* Learn how to manage costs and secure an AWS account.
-* Build foundational knowledge of access management (IAM) and networking (VPC).
+* Connect and get to know the members of First Cloud AI Journey.
+* Learn how to manage costs on AWS with AWS Budgets and how to use AWS Support.
+* Understand and practice access management with AWS IAM (users, groups, policies, roles).
+* Understand and practice building network infrastructure with Amazon VPC and connecting via AWS Site-to-Site VPN.
+* Understand and practice with Amazon EC2: launching, connecting to, and managing instances, and deploying applications.
 
 ### Tasks to be carried out this week:
-| Day | Tasks | Start Date | End Date | Reference |
-| --- | ----- | ---------- | -------- | --------- |
-| Mon | - Get acquainted with FCAJ members <br> - Read and note the internship unit's rules and regulations | 12/10/2026 | 12/10/2026 | |
-| Tue | - Learn about AWS and its service types <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + Security & Identity (IAM) <br>&emsp; + Management & Monitoring (CloudWatch, AWS Budgets) <br>&emsp; + Developer Tools (AWS CLI, Cloud9) <br>&emsp; + Containers (Lightsail Containers) <br> - Learn about Region, Availability Zone, Edge Location <br> - Learn about the Shared Responsibility Model | 13/10/2026 | 13/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| Wed | - Create an AWS Free Tier account <br> - Learn about the AWS Console & AWS CLI <br> - **Hands-on:** <br>&emsp; + Create an AWS account <br>&emsp; + Install & configure AWS CLI <br>&emsp; + How to use AWS CLI <br> - Enable MFA for the root user <br> - **Hands-on:** Managing Costs with AWS Budgets <br>&emsp; + Create a Cost Budget & configure email alerts <br> - Learn about AWS Support: Basic/Developer/Business plans, how to create a support case | 14/10/2026 | 14/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| Thu | - Learn EC2 basics: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + Key pair <br>&emsp; + Security Group <br>&emsp; + Instance Store and comparison with EBS <br>&emsp; + Pricing models: On-Demand, Reserved, Spot <br>&emsp; + User Data (script that runs when an instance starts) <br> - Ways to remote SSH into EC2 <br> - Learn about Elastic IP <br> - **Hands-on:** Access Management with IAM <br>&emsp; + Create IAM users, groups, policies <br>&emsp; + Learn the Least Privilege principle <br> - Learn VPC basics: VPC, Subnet, Route Table, Internet Gateway, Security Group | 14/10/2026 | 14/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
-| Fri | - **Hands-on:** <br>&emsp; + Create an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume <br>&emsp; + Attach an IAM Role to EC2 (Instance Profile) <br> - Clean up resources: terminate EC2, delete EBS volume, release Elastic IP | 15/10/2026 | 16/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | End Date | Reference Material |
+| --- | ---- | ---------- | -------- | ------------------ |
+| Mon | - Learn the overview of AWS <br>&emsp; + Global infrastructure: Region, Availability Zone <br>&emsp; + Shared Responsibility Model <br> - Get familiar with the AWS Management Console: searching for and accessing services, choosing a Region <br> - Explore Budgets, Support, IAM, VPC, EC2 | 12/10/2026 | 12/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Tue | - Learn cost management with AWS Budgets <br>&emsp; + 4 budget types: Cost, Usage, RI, Savings Plans <br>&emsp; + How to set thresholds and configure alerts <br> - Learn about AWS Support <br>&emsp; + AWS Support plans <br>&emsp; + Types of support requests and severity levels <br> - **Hands-on:** Cost Management with AWS Budgets <br>&emsp; + Create a Cost Budget <br>&emsp; + Create a Usage Budget <br>&emsp; + Create an RI Budget <br>&emsp; + Create a Savings Plans Budget <br>&emsp; + Clean up resources <br> - **Hands-on:** AWS Support <br>&emsp; + Access AWS Support <br>&emsp; + Change the support plan <br>&emsp; + Create a support request and choose its severity level | 13/10/2026 | 13/10/2026 | <https://000007.awsfcaj.com/> <br> <https://000009.awsfcaj.com/> |
+| Wed | - Learn AWS IAM <br>&emsp; + IAM Group, IAM User, IAM Policy, IAM Role <br>&emsp; + The Least Privilege principle <br>&emsp; + The switch role mechanism <br> - **Hands-on:** Managing Access Control with AWS IAM <br>&emsp; + Create an Admin Group and Admin User, and sign in as the Admin User <br>&emsp; + Create an Admin Role and an OperatorUser <br>&emsp; + Allow OperatorUser to switch roles, access the Console, and switch role <br>&emsp; + Clean up resources | 14/10/2026 | 14/10/2026 | <https://000002.awsfcaj.com/> |
+| Thu | - Learn Amazon VPC <br>&emsp; + Subnet, Route Table, Internet Gateway, NAT Gateway <br>&emsp; + Security Group, Network ACL, VPC Resource Map <br> - Learn AWS Site-to-Site VPN <br>&emsp; + Virtual Private Gateway, Customer Gateway, VPN Connection <br> - **Hands-on:** Amazon VPC and AWS Site-to-Site VPN <br>&emsp; + Create a VPC, Subnet, Internet Gateway, Route Table, Security Group <br>&emsp; + Enable VPC Flow Logs <br>&emsp; + Create an EC2 server in the VPC and test connectivity <br>&emsp; + Create a NAT Gateway <br>&emsp; + Use Reachability Analyzer <br>&emsp; + Connect using AWS Systems Manager Session Manager <br>&emsp; + Monitoring and alerting with CloudWatch <br>&emsp; + Set up Site-to-Site VPN: Virtual Private Gateway, Customer Gateway, VPN Connection <br>&emsp; + Clean up resources | 15/10/2026 | 15/10/2026 | <https://000003.awsfcaj.com/> |
+| Fri | - Learn Amazon EC2 <br>&emsp; + Instance types <br>&emsp; + EBS Snapshot and AMI <br>&emsp; + Key pairs and how to recover access to an instance <br>&emsp; + IAM Policies to limit EC2 cost and usage permissions (by Region, instance family, instance type, EBS volume type, IP, time) <br> - **Hands-on:** Introduction to Amazon EC2 <br>&emsp; + Create a VPC and Security Groups for a Linux instance and a Windows instance <br>&emsp; + Launch and connect to a Microsoft Windows Server 2025 instance <br>&emsp; + Launch and connect to an Amazon Linux instance <br>&emsp; + Change the instance type <br>&emsp; + Create and manage EBS Snapshots <br>&emsp; + Create a Custom AMI and launch an instance from it <br>&emsp; + Recover access to Windows and Linux instances <br>&emsp; + Deploy the AWS User Management application (LAMP, Node.js) on Amazon Linux 2023 and Windows <br>&emsp; + Limit EC2 cost and usage permissions with IAM <br>&emsp; + Clean up resources | 16/10/2026 | 16/10/2026 | <https://000004.awsfcaj.com/> |
 
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and grasped the basic service groups:
-  * Compute
-  * Storage
-  * Networking
-  * Database
-  * Security & Identity (IAM, AWS Organizations)
-  * Management & Monitoring (CloudWatch, CloudTrail, AWS Budgets)
-  * Developer Tools (AWS CLI, Cloud9)
-  * Containers (Lightsail Containers, ECS, EKS)
-  * Understood the pay-as-you-go pricing model and the Free Tier
+* Understood and used AWS Budgets to manage costs:
+  * Distinguished the 4 budget types: Cost, Usage, RI, Savings Plans
+  * Created budgets and configured alert thresholds for when costs exceed the allowed amount
+  * Cleaned up budgets after the hands-on lab
 
-* Understood AWS's global infrastructure (Region, AZ, Edge Location) and the Shared Responsibility Model.
+* Understood AWS Support and how to request assistance:
+  * Distinguished the support plans and how to change a support plan
+  * Learned the types of support requests
+  * Created a support request and chose an appropriate severity level
 
-* Successfully created and configured an AWS Free Tier account.
+* Mastered AWS IAM and practiced access control:
+  * Distinguished IAM Group, IAM User, IAM Policy, IAM Role
+  * Created an Admin Group and Admin User, and signed in as the Admin User
+  * Created an Admin Role and an OperatorUser, and performed role switching
+  * Applied the Least Privilege principle and used Roles to grant temporary permissions
 
-* Enabled MFA for the root user to improve account security.
+* Understood and practiced building networks with Amazon VPC:
+  * Subnet, Route Table, Internet Gateway, NAT Gateway
+  * Protection layers in a VPC: Security Group and Network ACL
+  * Enabled VPC Flow Logs, and used VPC Resource Map and Reachability Analyzer to inspect network flows
+  * Deployed EC2 in a VPC and connected using Session Manager
+  * Monitoring and alerting with CloudWatch
 
-* Set up AWS Budgets to track costs and receive alerts when thresholds are exceeded.
+* Set up an AWS Site-to-Site VPN connection:
+  * Created a Virtual Private Gateway, Customer Gateway, VPN Connection
+  * Configured the Customer Gateway and consulted the VPN troubleshooting guide
 
-* Understood the AWS Support plans and how to create a support case when help is needed.
+* Practiced Amazon EC2:
+  * Launched and connected to a Windows Server 2025 instance and an Amazon Linux instance
+  * Changed the instance type
+  * Created an EBS Snapshot, created a Custom AMI, and launched an instance from the AMI
+  * Recovered access to Windows and Linux instances after losing the key pair
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services from the web interface.
+* Deployed the AWS User Management application (Node.js):
+  * Installed LAMP Server, phpMyAdmin, and Node.js on Amazon Linux 2023
+  * Installed XAMPP and Node.js on Windows Server
+  * Deployed the application on both Linux and Windows
 
-* Grasped IAM basics:
-  * Create users, groups, policies
-  * Apply the Least Privilege principle
-  * Distinguish between the root user and IAM users
+* Controlled EC2 cost and usage permissions with IAM Policies:
+  * Restricted services by Region
+  * Restricted by instance family and instance type
+  * Restricted EBS volume types
+  * Restricted resource deletion permissions by company IP and by time window
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * Output format (json, table, text)
-  * Verifying the configuration with `aws configure list` and `aws sts get-caller-identity`
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Checking account information & configuration
-  * Listing regions
-  * Viewing EC2 services
-  * Creating and managing key pairs
-  * Checking information about running services
-  * Listing and checking the status of EC2 instances (`aws ec2 describe-instances`)
-  * Listing Security Groups, VPCs, Subnets (`aws ec2 describe-security-groups`, `describe-vpcs`, `describe-subnets`)
-  * Viewing the list of IAM users (`aws iam list-users`)
-  * Using the `--query` and `--output` parameters to filter and format results
-
-* Understood foundational VPC knowledge: Subnet, Route Table, Internet Gateway, Security Group.
-  * Distinguished between Public Subnet and Private Subnet
-  * Distinguished between Security Group and Network ACL
-  * Understood CIDR blocks and how to divide IP ranges
-
-* Practiced with EC2: used an IAM Role (Instance Profile) instead of an Access Key when EC2 needs to access other AWS services.
-  * Created an instance and connected via SSH using a key pair (.pem)
-  * Attached and mounted an EBS volume
-  * Assigned an Elastic IP to the instance
-
-* Learned to clean up resources after practice to avoid unexpected charges.
-  * Terminate the EC2 instance
-  * Delete unused EBS volumes and snapshots
-  * Release the Elastic IP
-
-* Able to connect the web interface and CLI to manage AWS resources in parallel.
-  * Create resources on the Console, then verify them with the CLI
+* Learned to clean up resources after each hands-on lab to avoid unexpected charges.
