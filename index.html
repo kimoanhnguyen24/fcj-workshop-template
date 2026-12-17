@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích cảm xúc đánh giá</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#1c2a26;--mute:#5d6b66;--line:#d6ddd8;--pos:#2f7d5b;--neg:#c4453a;--neu:#8a9a94;--mix:#d29b2b;--brand:#14504a;--brand-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121a18;--card:#1a2522;--ink:#e6eee9;--mute:#9db0a8;--line:#2f3f3a;--brand:#4fb39f;--brand-ink:#0b1412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:1.15rem;margin:0}h2{font-size:1.05rem;margin:0 0 12px}
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+.wide{grid-column:1/-1}
+label{display:block;font-size:.9rem;color:var(--mute);margin:10px 0 4px}
+input,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+button{margin-top:12px;padding:9px 16px;border:0;border-radius:6px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin:0}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--mix);outline-offset:2px}
+.msg{margin-top:10px;font-size:.92rem;min-height:1.3em}.err{color:var(--neg)}.ok{color:var(--pos)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.chart{position:relative;height:300px}
+#login{max-width:380px;margin:60px auto;padding:0 20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <section>
+    <h1>Đăng nhập</h1>
+    <label for="u">Tên đăng nhập</label><input id="u" autocomplete="username">
+    <label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password">
+    <button id="btnLogin">Đăng nhập</button>
+    <div class="msg err" id="loginMsg" role="alert"></div>
+  </section>
+</div>
+
+<div id="app" hidden>
+<header><h1>Phân tích cảm xúc đánh giá sản phẩm</h1><button class="ghost" id="btnLogout">Đăng xuất</button></header>
+<main>
+  <section>
+    <h2>Phân tích một đánh giá</h2>
+    <label for="pid">Mã sản phẩm</label><input id="pid" placeholder="P001">
+    <label for="txt">Nội dung đánh giá</label><textarea id="txt" rows="4"></textarea>
+    <button id="btnAnalyze">Phân tích</button>
+    <div class="msg" id="anaMsg" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Tải lên file CSV</h2>
+    <p style="color:var(--mute);margin:0 0 6px;font-size:.9rem">Cột bắt buộc: product_id, text, review_date.</p>
+    <input id="csv" type="file" accept=".csv,text/csv" aria-label="Chọn file CSV">
+    <button id="btnUpload">Tải lên</button>
+    <div class="msg" id="upMsg" role="status"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Đánh giá tiêu cực mới nhất</h2>
+    <button class="ghost" id="btnReload">Làm mới dữ liệu</button>
+    <div class="scroll"><table>
+      <thead><tr><th>Ngày</th><th>Sản phẩm</th><th>Nội dung</th><th>Điểm tiêu cực</th></tr></thead>
+      <tbody id="negBody"></tbody>
+    </table></div>
+    <div class="msg" id="negMsg"></div>
+  </section>
+
+  <section><h2>Cảm xúc theo sản phẩm</h2><div class="chart"><canvas id="cProd" role="img" aria-label="Biểu đồ cột cảm xúc theo sản phẩm"></canvas></div><div class="msg" id="prodMsg"></div></section>
+  <section><h2>Xu hướng 30 ngày</h2><div class="chart"><canvas id="cTrend" role="img" aria-label="Biểu đồ đường xu hướng theo ngày"></canvas></div><div class="msg" id="trendMsg"></div></section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ====== CẤU HÌNH ======
+const API = "https://kdsg50xa90.execute-api.ap-southeast-1.amazonaws.com/prod";
+const CLIENT_ID = "7c1pr31bogtht0qutneaqjtevq";
+const REGION = "ap-southeast-1";
+// ======================
+
+let token = null;          // chỉ giữ trong bộ nhớ trang
+let chProd = null, chTrend = null;
+const $ = id => document.getElementById(id);
+const setMsg = (id, text, cls) => { const e = $(id); e.textContent = text; e.className = "msg " + (cls || ""); };
+
+function show(loggedIn) {
+  $("login").hidden = loggedIn;
+  $("app").hidden = !loggedIn;
+}
+
+async function login() {
+  $("btnLogin").disabled = true; setMsg("loginMsg", "");
+  try {
+    const r = await fetch(`https://cognito-idp.${REGION}.amazonaws.com/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-amz-json-1.1", "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth" },
+      body: JSON.stringify({ AuthFlow: "USER_PASSWORD_AUTH", ClientId: CLIENT_ID,
+        AuthParameters: { USERNAME: $("u").value.trim(), PASSWORD: $("p").value } })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.AuthenticationResult) throw new Error(d.message || "Sai tên đăng nhập hoặc mật khẩu.");
+    token = d.AuthenticationResult.IdToken;
+    $("p").value = "";
+    show(true); loadAll();
+  } catch (e) { setMsg("loginMsg", e.message, "err"); }
+  $("btnLogin").disabled = false;
+}
+
+function logout() { token = null; show(false); }
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { Authorization: token, ...(opts.headers || {}) } });
+  if (r.status === 401) { logout(); throw new Error("Phiên đăng nhập hết hạn. Hãy đăng nhập lại."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || d.message || "Lỗi " + r.status);
+  return d;
+}
+
+async function analyze() {
+  const text = $("txt").value.trim(), product_id = $("pid").value.trim();
+  if (!text || !product_id) return setMsg("anaMsg", "Nhập mã sản phẩm và nội dung đánh giá.", "err");
+  $("btnAnalyze").disabled = true; setMsg("anaMsg", "Đang phân tích...");
+  try {
+    const d = await api("/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, product_id }) });
+    const pct = Math.round((d.scores[d.sentiment.toLowerCase()] || 0) * 100);
+    setMsg("anaMsg", `Kết quả: ${d.sentiment} (${pct}%)`, "ok");
+    loadAll();
+  } catch (e) { setMsg("anaMsg", e.message, "err"); }
+  $("btnAnalyze").disabled = false;
+}
+
+async function upload() {
+  const f = $("csv").files[0];
+  if (!f) return setMsg("upMsg", "Chọn một file CSV trước.", "err");
+  if (f.size > 5 * 1024 * 1024) return setMsg("upMsg", "File lớn hơn 5 MB.", "err");
+  $("btnUpload").disabled = true; setMsg("upMsg", "Đang tải lên...");
+  try {
+    const u = await api("/upload-url");           // URL chỉ sống 300 giây: gọi ngay trước khi PUT
+    const r = await fetch(u.upload_url, { method: u.method || "PUT", headers: { "Content-Type": u.content_type }, body: f });
+    if (!r.ok) throw new Error("S3 từ chối file (mã " + r.status + ").");
+    setMsg("upMsg", "Đã tải lên. Hệ thống đang xử lý, bấm Làm mới dữ liệu sau ít phút.", "ok");
+  } catch (e) { setMsg("upMsg", e.message, "err"); }
+  $("btnUpload").disabled = false;
+}
+
+async function loadNegative() {
+  setMsg("negMsg", "Đang tải...");
+  try {
+    const d = await api("/reviews?sentiment=NEGATIVE&limit=20");
+    const tb = $("negBody"); tb.replaceChildren();
+    d.items.forEach(it => {
+      const tr = document.createElement("tr");
+      const date = it.review_date || new Date(it.created_at * 1000).toISOString().slice(0, 10);
+      [date, it.product_id, it.text, ((it.scores && it.scores.negative) || 0).toFixed(2)].forEach(v => {
+        const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);   // textContent: chống XSS
+      });
+      tb.appendChild(tr);
+    });
+    setMsg("negMsg", d.count ? "" : "Chưa có đánh giá tiêu cực nào.");
+  } catch (e) { setMsg("negMsg", e.message, "err"); }
+}
+
+const col = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+async function loadProducts() {
+  setMsg("prodMsg", "");
+  try {
+    const d = await api("/stats/products");
+    const labels = d.products.map(p => p.product_id);
+    const mk = (k, c) => ({ label: k, data: d.products.map(p => p.counts[k]), backgroundColor: col(c) });
+    if (chProd) chProd.destroy();
+    chProd = new Chart($("cProd"), { type: "bar",
+      data: { labels, datasets: [mk("POSITIVE", "--pos"), mk("NEGATIVE", "--neg"), mk("NEUTRAL", "--neu"), mk("MIXED", "--mix")] },
+      options: { maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
+  } catch (e) { setMsg("prodMsg", e.message, "err"); }
+}
+
+async function loadTrend() {
+  setMsg("trendMsg", "");
+  try {
+    const d = await api("/stats/trend?days=30");
+    const ln = (k, c) => ({ label: k, data: d.series.map(s => s.counts[k]), borderColor: col(c), backgroundColor: col(c), tension: .25 });
+    if (chTrend) chTrend.destroy();
+    chTrend = new Chart($("cTrend"), { type: "line",
+      data: { labels: d.series.map(s => s.date.slice(5)), datasets: [ln("POSITIVE", "--pos"), ln("NEGATIVE", "--neg")] },
+      options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  } catch (e) { setMsg("trendMsg", e.message, "err"); }
+}
+
+function loadAll() { loadNegative(); loadProducts(); loadTrend(); }
+
+$("btnLogin").onclick = login;
+$("p").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("btnLogout").onclick = logout;
+$("btnAnalyze").onclick = analyze;
+$("btnUpload").onclick = upload;
+$("btnReload").onclick = loadAll;
+show(false);
+</script>
+</body>
+</html>
