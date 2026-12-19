@@ -94,7 +94,7 @@ Attending **AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City** brought 
 - System design, clear specification writing, and security/cost governance are essential skills in the Agentic AI era.
 
 #### Check-in Photos Clearly Showing Face as Proof of Participation
-* Add your clear face check-in photos at the event here
+![AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City - Photo](/images/4-Event/4.2-Event2/Event2.jpg)
 
 > Overall, the AWS re:Invent 2026 Watch & Build Party was an inspiring event that kept me aligned with the latest AWS innovations and motivated me to keep building with the community.
 

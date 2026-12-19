@@ -95,7 +95,7 @@ Tham gia **AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City** mang lạ
 - Năng lực thiết kế hệ thống, viết đặc tả rõ ràng và kiểm soát bảo mật/chi phí sẽ ngày càng quan trọng trong kỷ nguyên Agentic AI.
 
 #### Hình ảnh check-in rõ mặt chứng minh tham gia
-* Thêm hình ảnh check-in rõ mặt của bạn tại sự kiện ở đây
+![Hình ảnh tham gia AWS re:Invent 2026 Watch & Build Party - Ho Chi Minh City](/images/4-Event/4.2-Event2/Event2.jpg)
 
 > Tổng thể, AWS re:Invent 2026 Watch & Build Party là một sự kiện truyền cảm hứng mạnh mẽ, giúp tôi bắt nhịp với những xu hướng mới nhất của AWS và có thêm động lực tiếp tục thực hành, xây dựng sản phẩm cùng cộng đồng.
 
