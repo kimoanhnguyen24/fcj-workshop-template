@@ -1,6 +1,6 @@
 ---
 title: "Worklog Tuần 1"
-date: 2026-10-05
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
@@ -17,12 +17,8 @@ pre: " <b> 1.1. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 | --- | --------- | ------------ | --------------- | ------------------ |
-| 2   | - Tìm hiểu AWS Free Tier: những thay đổi 2025–2026 <br>&emsp; + Mô hình credit thay cho Free Tier 12 tháng cũ <br>&emsp; + Chỉ áp dụng cho tài khoản tạo từ 15/07/2025 trở đi <br>&emsp; + Tối đa $200 credit: $100 khi đăng ký và tối đa $100 từ 5 hoạt động (mỗi hoạt động $20) <br>&emsp; + Hơn 30 dịch vụ Always Free <br>&emsp; + Hai cách đăng ký: "Sign up for AWS (new)" và "Sign up for AWS (advanced)" | 05/10/2026 | 05/10/2026 | <https://000001.awsfcaj.com/> |
-| 3   | - So sánh chi tiết Free plan và Paid plan <br>&emsp; + Free plan: không phát sinh phí, dùng tối đa 6 tháng, giới hạn một số dịch vụ <br>&emsp; + Paid plan: truy cập đầy đủ dịch vụ, tính phí theo giá chuẩn sau khi hết credit <br> - Xác định plan phù hợp để học tập | 06/10/2026 | 06/10/2026 | <https://000001.awsfcaj.com/> |
-| 4   | - Tạo tài khoản AWS để nhận $100 credit đầu tiên <br> - **Thực hành (Lab Account Creation & Free Tier):** <br>&emsp; + Đăng ký tài khoản <br>&emsp; + Bật MFA/passkey <br>&emsp; + Tạo admin user <br>&emsp; + Thiết lập AWS Budgets | 07/10/2026 | 07/10/2026 | <https://000001.awsfcaj.com/> |
-| 5   | - **Thực hành nhiệm vụ "Explore AWS" (1/2):** <br>&emsp; + Task 1: Launch EC2 instance (instance `Test Instance`, key pair `first-kp`, `.pem`), sau đó terminate instance <br>&emsp; + Task 2: Amazon Bedrock Playground (model Claude 3 Haiku, gửi use case, viết prompt và chạy thử) <br>&emsp; + Nếu Bedrock báo lỗi: tạo AWS Support case (Account Activation / Bedrock Allowlisting) | 08/10/2026 | 08/10/2026 | <https://000001.awsfcaj.com/> |
-| 6   | - **Thực hành nhiệm vụ "Explore AWS" (2/2):** <br>&emsp; + Task 3: Thiết lập cost budget với AWS Budgets <br>&emsp; + Task 4: Tạo web app bằng AWS Lambda (blueprint "Getting started with Lambda HTTP"), sau đó xóa function <br>&emsp; + Task 5: Tạo database Amazon RDS (Easy create, Aurora PostgreSQL Compatible), sau đó xóa instance và cluster <br> - Kiểm tra credit trong Billing Console | 09/10/2026 | 09/10/2026 | <https://000001.awsfcaj.com/> |
-| 7   | - Tìm hiểu cách kích hoạt các tính năng nâng cao <br> - Đọc danh sách dịch vụ cần tránh trên Free plan để không hao credit <br> - Đọc FAQ giải đáp thắc mắc <br> - Đọc roadmap học AWS 6 tháng với Free Tier và lập kế hoạch học tiếp | 10/10/2026 | 10/10/2026 | <https://000001.awsfcaj.com/> |
+| 5   | - Tìm hiểu AWS Free Tier: những thay đổi 2025–2026 <br>&emsp; + Mô hình credit thay cho Free Tier 12 tháng cũ, chỉ áp dụng cho tài khoản tạo từ 15/07/2025 trở đi <br>&emsp; + Tối đa $200 credit: $100 khi đăng ký và tối đa $100 từ 5 hoạt động (mỗi hoạt động $20) <br>&emsp; + Hơn 30 dịch vụ Always Free <br>&emsp; + Hai cách đăng ký: "Sign up for AWS (new)" và "Sign up for AWS (advanced)" <br> - So sánh Free plan và Paid plan, xác định plan phù hợp để học tập <br>&emsp; + Free plan: không phát sinh phí, dùng tối đa 6 tháng, giới hạn một số dịch vụ <br>&emsp; + Paid plan: truy cập đầy đủ dịch vụ, tính phí theo giá chuẩn sau khi hết credit <br> - **Thực hành (Lab Account Creation & Free Tier):** <br>&emsp; + Đăng ký tài khoản AWS, nhận $100 credit đầu tiên <br>&emsp; + Bật MFA/passkey, tạo admin user <br>&emsp; + Thiết lập AWS Budgets | 01/10/2026 | 01/10/2026 | <https://000001.awsfcaj.com/> |
+| 6   | - **Thực hành 5 nhiệm vụ "Explore AWS":** <br>&emsp; + Task 1: Launch EC2 instance (instance `Test Instance`, key pair `first-kp`, `.pem`), sau đó terminate instance <br>&emsp; + Task 2: Amazon Bedrock Playground (model Claude 3 Haiku, gửi use case, viết prompt và chạy thử); nếu báo lỗi thì tạo AWS Support case (Account Activation / Bedrock Allowlisting) <br>&emsp; + Task 3: Thiết lập cost budget với AWS Budgets <br>&emsp; + Task 4: Tạo web app bằng AWS Lambda (blueprint "Getting started with Lambda HTTP"), sau đó xóa function <br>&emsp; + Task 5: Tạo database Amazon RDS (Easy create, Aurora PostgreSQL Compatible), sau đó xóa instance và cluster <br> - Kiểm tra credit trong Billing Console <br> - Đọc danh sách dịch vụ cần tránh trên Free plan, FAQ và roadmap học AWS với Free Tier để lập kế hoạch học tiếp | 02/10/2026 | 02/10/2026 | <https://000001.awsfcaj.com/> |
 
 ### Kết quả đạt được trong tuần 1:
 

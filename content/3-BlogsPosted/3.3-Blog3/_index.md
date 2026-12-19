@@ -85,6 +85,10 @@ Also try an address that does not exist, such as `/abc`, to make sure `error.htm
 - **To keep the bucket private**, use CloudFront with **Origin Access Control (OAC)**. Note that OAC does not work with a website endpoint. You must point to the bucket's REST endpoint and reconfigure the default page and error pages in CloudFront.
 - **For automatic deployment from Git**, consider **AWS Amplify Hosting**.
 
+The diagram below shows how this setup can be extended: CloudFront sits in front of S3 to serve the static content, while dynamic requests go through API Gateway to Lambda, which reads and writes data in DynamoDB, with CloudWatch used for monitoring.
+
+![Extended architecture: CloudFront and S3 for static content, API Gateway, Lambda and DynamoDB for dynamic features, monitored with CloudWatch](/images/3-BlogPosted/bieu_do.png)
+
 ## Cost and cleanup
 
 With no server running in the background, you pay nothing for compute. S3 charges mainly for storage, requests (`GET`, `PUT`) and data transferred out to the internet. For a portfolio of a few megabytes with few visitors, the cost is usually very small. See the current rates on the [Amazon S3 pricing page](https://aws.amazon.com/s3/pricing/).

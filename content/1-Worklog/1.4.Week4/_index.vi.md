@@ -1,6 +1,6 @@
 ---
 title: "Worklog Tuần 4"
-date: 2026-10-23
+date: 2026-10-19
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
@@ -16,11 +16,11 @@ pre: " <b> 1.4. </b> "
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --------- | ------------ | --------------- | -------------- |
-| 2 | - Tìm hiểu AWS IAM nâng cao <br>&emsp; + Quy trình gửi request tới dịch vụ AWS <br>&emsp; + Cách AWS xác thực request <br>&emsp; + Quy trình Assume Role <br>&emsp; + Nguyên tắc Least Privilege khi phân quyền cho admin <br> - Tìm hiểu IAM Role Condition: giới hạn truy cập theo địa chỉ IP và theo thời gian | 23/10/2026 | 23/10/2026 | <https://000044.awsfcaj.com/> |
-| 3 | - **Thực hành:** IAM Role & Condition <br>&emsp; + Tạo IAM Group <br>&emsp; + Tạo IAM User <br>&emsp; + Kiểm tra quyền truy cập của user <br>&emsp; + Tạo Admin IAM Role <br>&emsp; + Cấu hình Switch role <br>&emsp; + Giới hạn switch role theo IP <br>&emsp; + Giới hạn switch role theo thời gian <br>&emsp; + Dọn dẹp tài nguyên | 24/10/2026 | 24/10/2026 | <https://000044.awsfcaj.com/> |
-| 4 | - Tìm hiểu Docker: container, Docker image, Docker Hub, Amazon ECR <br> - Tìm hiểu kiến trúc triển khai ứng dụng Docker trên AWS (EC2, RDS, ECR) <br> - Tìm hiểu DB Subnet Group, Amazon RDS và IAM Role cho phép EC2 truy cập ECR <br> - **Thực hành:** Deploy Application on Docker <br>&emsp; + Cài đặt các thành phần phụ thuộc trên máy local <br>&emsp; + Triển khai ứng dụng trên local <br>&emsp; + Kiểm tra ứng dụng | 25/10/2026 | 25/10/2026 | <https://000015.awsfcaj.com/> |
-| 5 | - **Thực hành:** Deploy Application on Docker <br>&emsp; + Cấu hình VPC và Security Group <br>&emsp; + Tạo IAM Role để truy cập ECR <br>&emsp; + Đăng nhập Docker Hub <br>&emsp; + Tạo DB Subnet Group <br>&emsp; + Khởi tạo RDS Instance <br>&emsp; + Cấu hình và khởi tạo EC2 Instance <br>&emsp; + Cài đặt các thư viện cần thiết trên EC2 <br>&emsp; + Thêm dữ liệu vào database để kiểm thử | 26/10/2026 | 26/10/2026 | <https://000015.awsfcaj.com/> |
-| 6 | - Tìm hiểu cách triển khai ứng dụng chỉ bằng Docker image <br> - Tìm hiểu Docker Compose và cách quản lý nhiều container <br> - Tìm hiểu cách lưu trữ và phân phối image với Amazon ECR và Docker Hub <br> - **Thực hành:** Deploy Application on Docker <br>&emsp; + Triển khai ứng dụng bằng Docker image và kiểm tra <br>&emsp; + Triển khai ứng dụng bằng Docker Compose và kiểm tra <br>&emsp; + Push image lên Amazon ECR <br>&emsp; + Push image lên Docker Hub <br>&emsp; + Dọn dẹp tài nguyên | 27/10/2026 | 27/10/2026 | <https://000015.awsfcaj.com/> |
+| 2 | - Tìm hiểu AWS IAM nâng cao <br>&emsp; + Quy trình gửi request tới dịch vụ AWS <br>&emsp; + Cách AWS xác thực request <br>&emsp; + Quy trình Assume Role <br>&emsp; + Nguyên tắc Least Privilege khi phân quyền cho admin <br> - Tìm hiểu IAM Role Condition: giới hạn truy cập theo địa chỉ IP và theo thời gian | 19/10/2026 | 19/10/2026 | <https://000044.awsfcaj.com/> |
+| 3 | - **Thực hành:** IAM Role & Condition <br>&emsp; + Tạo IAM Group <br>&emsp; + Tạo IAM User <br>&emsp; + Kiểm tra quyền truy cập của user <br>&emsp; + Tạo Admin IAM Role <br>&emsp; + Cấu hình Switch role <br>&emsp; + Giới hạn switch role theo IP <br>&emsp; + Giới hạn switch role theo thời gian <br>&emsp; + Dọn dẹp tài nguyên | 20/10/2026 | 20/10/2026 | <https://000044.awsfcaj.com/> |
+| 4 | - Tìm hiểu Docker: container, Docker image, Docker Hub, Amazon ECR <br> - Tìm hiểu kiến trúc triển khai ứng dụng Docker trên AWS (EC2, RDS, ECR) <br> - Tìm hiểu DB Subnet Group, Amazon RDS và IAM Role cho phép EC2 truy cập ECR <br> - **Thực hành:** Deploy Application on Docker <br>&emsp; + Cài đặt các thành phần phụ thuộc trên máy local <br>&emsp; + Triển khai ứng dụng trên local <br>&emsp; + Kiểm tra ứng dụng | 21/10/2026 | 21/10/2026 | <https://000015.awsfcaj.com/> |
+| 5 | - **Thực hành:** Deploy Application on Docker <br>&emsp; + Cấu hình VPC và Security Group <br>&emsp; + Tạo IAM Role để truy cập ECR <br>&emsp; + Đăng nhập Docker Hub <br>&emsp; + Tạo DB Subnet Group <br>&emsp; + Khởi tạo RDS Instance <br>&emsp; + Cấu hình và khởi tạo EC2 Instance <br>&emsp; + Cài đặt các thư viện cần thiết trên EC2 <br>&emsp; + Thêm dữ liệu vào database để kiểm thử | 22/10/2026 | 22/10/2026 | <https://000015.awsfcaj.com/> |
+| 6 | - Tìm hiểu cách triển khai ứng dụng chỉ bằng Docker image <br> - Tìm hiểu Docker Compose và cách quản lý nhiều container <br> - Tìm hiểu cách lưu trữ và phân phối image với Amazon ECR và Docker Hub <br> - **Thực hành:** Deploy Application on Docker <br>&emsp; + Triển khai ứng dụng bằng Docker image và kiểm tra <br>&emsp; + Triển khai ứng dụng bằng Docker Compose và kiểm tra <br>&emsp; + Push image lên Amazon ECR <br>&emsp; + Push image lên Docker Hub <br>&emsp; + Dọn dẹp tài nguyên | 23/10/2026 | 23/10/2026 | <https://000015.awsfcaj.com/> |
  
  
 ### Kết quả đạt được tuần 4:

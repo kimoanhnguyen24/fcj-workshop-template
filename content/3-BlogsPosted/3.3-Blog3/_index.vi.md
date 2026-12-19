@@ -85,6 +85,10 @@ Hãy thử thêm một địa chỉ không tồn tại, ví dụ `/abc`, để c
 - **Muốn giữ bucket riêng tư** thì dùng CloudFront với **Origin Access Control (OAC)**. Lưu ý OAC không dùng được với website endpoint, mà phải trỏ tới REST endpoint của bucket, đồng thời cấu hình lại trang mặc định và trang lỗi trên CloudFront.
 - **Muốn tự động deploy từ Git** thì có thể cân nhắc **AWS Amplify Hosting**.
 
+Sơ đồ dưới đây minh họa cách mở rộng từ nền tảng này: CloudFront đứng trước S3 để phục vụ nội dung tĩnh, còn các yêu cầu động đi qua API Gateway tới Lambda, Lambda đọc/ghi dữ liệu vào DynamoDB, và CloudWatch dùng để giám sát.
+
+![Kiến trúc mở rộng: CloudFront và S3 cho nội dung tĩnh, API Gateway, Lambda và DynamoDB cho tính năng động, giám sát bằng CloudWatch](/images/3-BlogPosted/bieu_do.png)
+
 ## Chi phí và dọn dẹp
 
 Không có máy chủ chạy nền nên bạn không phải trả tiền tính toán. S3 tính phí chủ yếu theo dung lượng lưu trữ, số yêu cầu (`GET`, `PUT`) và dữ liệu truyền ra internet. Với một portfolio vài megabyte, ít người xem, chi phí thường rất nhỏ. Xem biểu giá hiện hành tại [trang giá của Amazon S3](https://aws.amazon.com/s3/pricing/).
